@@ -7,7 +7,7 @@ cd klee
 mkdir -p build
 cd build
 
-$UTBOT_CMAKE_BINARY -G Ninja \
+cmake -G Ninja \
   -DCMAKE_PREFIX_PATH=$UTBOT_INSTALL_DIR/lib/cmake/z3 \
   -DCMAKE_LIBRARY_PATH=$UTBOT_INSTALL_DIR/lib \
   -DCMAKE_INCLUDE_PATH=$UTBOT_INSTALL_DIR/include \
@@ -22,7 +22,7 @@ $UTBOT_CMAKE_BINARY -G Ninja \
   -DGTEST_SRC_DIR=$UTBOT_ALL/gtest \
   -DGTEST_INCLUDE_DIR=$UTBOT_ALL/gtest/googletest/include \
   -DCMAKE_INSTALL_PREFIX=$UTBOT_ALL/klee \
-  -DENABLE_KLEE_LIBCXX=TRUE \
+  -DENABLE_KLEE_LIBCXX=ON \
   -DKLEE_LIBCXX_DIR=$UTBOT_ALL/libcxx/install \
   -DKLEE_LIBCXX_INCLUDE_DIR=$UTBOT_ALL/libcxx/install/include/c++/v1 \
   -DENABLE_KLEE_EH_CXX=TRUE \
